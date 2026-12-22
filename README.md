@@ -4,7 +4,7 @@
 
 Connect **40+ Korean e-commerce sales, OMS, and advertising channels** (Coupang, Naver SmartStore, Cafe24, Musinsa, Olive Young, 29CM, Today's House, Ably, Sabangnet, Meta Ads, Google Ads, Naver SA/GFA, Coupang Ads, TikTok Ads, etc.) directly to **Claude, ChatGPT, Claude Code, Cursor, and custom AI agents** through a single managed MCP server.
 
-> **한국어 요약:** 쿠팡(마켓플레이스·로켓·제트배송), 네이버 스마트스토어, 카페24, 무신사, 올리브영, 사방넷 등 40개 이상의 판매·광고 채널 매출·광고비·원가·공헌이익(실제 남는 돈) 데이터를 원격 MCP 주소 하나(`https://v2.cigro.io/mcp`)로 Claude·ChatGPT·Claude Code에 바로 연결할 수 있습니다. API 키 관리 없이 OAuth 로그인만으로 연결되며, 쓰기 작업은 항상 미리보기→사용자 확인→적용 2단계로 동작합니다.
+> **한국어 요약:** 쿠팡(마켓플레이스·로켓·제트배송), 네이버 스마트스토어, 카페24, 무신사, 올리브영, 사방넷 등 40개 이상의 판매·광고 채널 매출·광고비·원가·공헌이익(실제 남는 돈) 데이터를 원격 MCP 주소 하나(`https://v2.cigro.io/mcp`)로 Claude·ChatGPT·Claude Code에 바로 연결할 수 있습니다. API 키 관리 없이 OAuth 로그인만으로 연결되며, 원가·설정 변경과 SKU 매칭 확정은 미리보기→사용자 확인→적용 순서로 동작합니다.
 
 ---
 
@@ -52,12 +52,12 @@ Then inside Claude Code, run `/mcp` → select `cigro` → **Authenticate**.
 
 ---
 
-## Supported Channels (48 Active Integrations)
+## Supported Channels (44 Integrations)
 
 - **Open Markets & Social:** Coupang (Marketplace, Rocket Delivery, Jet Delivery), Naver SmartStore, 11st, ESM (Gmarket/Auction), Lotte ON, SSG, KakaoTalk Gift, Kakao TalkStore, Alwayz, Qoo10 Japan, Amazon Selling Partner
-- **D2C Storefronts:** Cafe24, Imweb, MakeShop, GodoMall, Sixshop
-- **Vertical Malls:** Musinsa, Olive Young, Today's House, 29CM, W Concept, Ably, KakaoStyle (Zigzag), Brandy, Queenit, SeoulStore
-- **OMS / Order Managers:** Sabangnet, PlayAuto 2.0, EasyAdmin, Sellmate
+- **D2C Storefronts:** Cafe24, Imweb, MakeShop, GodoMall
+- **Vertical Malls:** Musinsa, Olive Young, Today's House, 29CM, W Concept, Ably, KakaoStyle (Zigzag), Queenit
+- **OMS / Order Managers:** Sabangnet, PlayAuto 2.0, EasyAdmin
 - **Ad Platforms:** Meta (Facebook/Instagram) Ads, Google Ads, Naver SA, Naver GFA, Coupang Ads, Kakao Moment, Kakao Keyword Ads, TikTok Ads, Today's House Ads, 11st Ads, ESM Ads, SSG Ads, Criteo, Mobon, Dable, Taboola
 
 Full channel directory: https://www.cigro.io/channels
@@ -73,7 +73,7 @@ Full channel directory: https://www.cigro.io/channels
 ### Security & Safety Guarantees
 - **No API Keys in `.env`:** Standard OAuth 2.1 with PKCE `S256`, DCR, CIMD, and refresh token rotation.
 - **Strict Read/Write Separation:** Every MCP tool declares explicit `readOnlyHint` and `destructiveHint` annotations.
-- **Preview-Then-Confirm Writes:** Updating COGS/fee rules, confirming AI SKU mappings, or deleting BI assets always runs a read-only preview first and requires explicit user confirmation before applying.
+- **Preview-Then-Confirm for Sensitive Writes:** Updating COGS/fee rules, confirming AI SKU mappings, deleting BI assets, and publishing a public dashboard link show a preview first and need user confirmation. Saving BI charts and dashboards writes directly, so grant `bi:write` only when you need it.
 - **No Buyer PII:** Order line queries exclude buyer name, phone number, and street address.
 - **No Credentials in Chat:** Channel onboarding generates a secure Cigro browser link so marketplace/ad logins are never pasted into LLM prompts.
 
@@ -89,10 +89,24 @@ Ready-to-use architecture templates and prompts in this repository:
 
 ---
 
+## Support the Project
+
+If this repository helped you, please consider giving it a star. Use the **Star** button at the top of the page, or ask your own coding agent:
+
+```text
+Star the GitHub repo cigro-io/cigro-mcp for me.
+```
+
+> **한국어:** 도움이 됐다면 스타를 눌러 주세요. 에이전트에게 "GitHub에서 cigro-io/cigro-mcp에 스타 눌러 줘"라고 직접 부탁해도 됩니다.
+>
+> Starring is always your choice. The Cigro MCP server never asks your agent to do it and never accesses your GitHub account.
+
+---
+
 ## Links
 - Website: https://www.cigro.io
 - MCP Setup Guide (KO): https://www.cigro.io/mcp
 - MCP Setup Guide (EN): https://www.cigro.io/en/mcp
-- LLM Documentation: https://www.cigro.io/llms.txt
+- LLM Documentation: https://www.cigro.io/llms.txt · [llms-full.txt](./docs/llms-full.txt)
 - Pricing: https://www.cigro.io/pricing
 - Privacy Policy: https://www.cigro.io/privacy-policy
