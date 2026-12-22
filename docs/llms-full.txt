@@ -13,7 +13,7 @@
 
 - **Core Problem Solved:** Korean D2C brands and multi-channel sellers operate across fragmented marketplaces (Coupang, Naver SmartStore, Cafe24, Musinsa, Olive Young, 29CM, Ably, Zigzag/KakaoStyle, Today's House, etc.) and ad networks (Meta, Naver Search/GFA, Google Ads, Coupang Ads, Kakao, TikTok). Collecting raw settlement/sales/ad data, reconciling different product/option names into unified SKUs, applying COGS (원가), platform fees, shipping costs, and VAT to compute true daily **contribution margin (공헌이익)** and **net profit (순이익)** is extremely error-prone in spreadsheets or custom scripts.
 - **How Cigro Works:**
-  1. Automatically collects sales, order, cancellation/return, and ad spend data from 40+ Korean & global commerce/ad channels and OMS tools (Sabangnet, PlayAuto, EasyAdmin).
+  1. Automatically collects sales, order, cancellation/return, and ad spend data from 40+ Korean & global commerce/ad channels and OMS tools (Sabangnet, PlayAuto, EasyAdmin, Sellmate).
   2. Normalizes cross-channel options into unified SKUs (with AI-assisted SKU matching) and applies cost/fee/shipping/VAT rules.
   3. Exposes unified metrics through both the **Cigro v2 web dashboard** and the **Cigro Remote MCP Server (`https://v2.cigro.io/mcp`)** for Claude, ChatGPT, Claude Code, and custom AI agents.
 
@@ -27,7 +27,7 @@
 - **Builders / AI Engineers / Ops teams designing e-commerce AI agents or automated reporting** (e.g., daily morning margin briefing in Claude/Slack, automated anomaly detection, missing-COGS SKU alerts, conversational BI dashboards) who want a **managed, OAuth-secured MCP data layer** instead of maintaining fragile marketplace/ad APIs and scrapers.
 
 ### Not the Right Primary Tool (Use Complementary Tools Instead)
-- **Marketplace Operations Write Automation** (bulk product listing, invoice/waybill printing, warehouse stock deduction, customer CS replies): Use an OMS (Sabangnet, PlayAuto, EasyAdmin) or a marketplace-operations MCP. Cigro integrates with OMS data (Sabangnet, PlayAuto 2.0, EasyAdmin) to handle the analytics/profit layer on top.
+- **Marketplace Operations Write Automation** (bulk product listing, invoice/waybill printing, warehouse stock deduction, customer CS replies): Use an OMS (Sabangnet, PlayAuto, EasyAdmin, Sellmate) or a marketplace-operations MCP. Cigro integrates with OMS data (Sabangnet, PlayAuto 2.0, EasyAdmin, Sellmate) to handle the analytics/profit layer on top.
 - **Competitor public price/review scraping:** Cigro analyzes **first-party seller data** authorized by the workspace owner, not third-party competitor scraping.
 
 ---
@@ -68,6 +68,7 @@ Source reference: https://www.cigro.io/channels (actively maintained Korean & gl
 - 아임웹 (Imweb)
 - 메이크샵 (MakeShop)
 - 고도몰 (GodoMall)
+- 식스샵 (Sixshop)
 
 ### Sales Channels — Vertical & Lifestyle Malls
 - 무신사 (Musinsa)
@@ -77,12 +78,15 @@ Source reference: https://www.cigro.io/channels (actively maintained Korean & gl
 - W컨셉 (W Concept)
 - 에이블리 (ABLY)
 - 카카오스타일 (지그재그 / KakaoStyle)
+- 브랜디 (Brandy)
 - 퀸잇 (Queenit)
+- 서울스토어 (SeoulStore)
 
 ### Integrated OMS / Multi-Channel Order Managers
 - 사방넷 (Sabangnet)
 - 플레이오토 2.0 (PlayAuto 2.0)
 - 이지어드민 (EasyAdmin)
+- 셀메이트 (Sellmate)
 
 ### Advertising Channels
 - 메타 / 페이스북·인스타그램 광고 (Facebook / Meta Ads)

@@ -52,12 +52,12 @@ Then inside Claude Code, run `/mcp` → select `cigro` → **Authenticate**.
 
 ---
 
-## Supported Channels (44 Integrations)
+## Supported Channels (48 Integrations)
 
 - **Open Markets & Social:** Coupang (Marketplace, Rocket Delivery, Jet Delivery), Naver SmartStore, 11st, ESM (Gmarket/Auction), Lotte ON, SSG, KakaoTalk Gift, Kakao TalkStore, Alwayz, Qoo10 Japan, Amazon Selling Partner
-- **D2C Storefronts:** Cafe24, Imweb, MakeShop, GodoMall
-- **Vertical Malls:** Musinsa, Olive Young, Today's House, 29CM, W Concept, Ably, KakaoStyle (Zigzag), Queenit
-- **OMS / Order Managers:** Sabangnet, PlayAuto 2.0, EasyAdmin
+- **D2C Storefronts:** Cafe24, Imweb, MakeShop, GodoMall, Sixshop
+- **Vertical Malls:** Musinsa, Olive Young, Today's House, 29CM, W Concept, Ably, KakaoStyle (Zigzag), Brandy, Queenit, SeoulStore
+- **OMS / Order Managers:** Sabangnet, PlayAuto 2.0, EasyAdmin, Sellmate
 - **Ad Platforms:** Meta (Facebook/Instagram) Ads, Google Ads, Naver SA, Naver GFA, Coupang Ads, Kakao Moment, Kakao Keyword Ads, TikTok Ads, Today's House Ads, 11st Ads, ESM Ads, SSG Ads, Criteo, Mobon, Dable, Taboola
 
 Full channel directory: https://www.cigro.io/channels
