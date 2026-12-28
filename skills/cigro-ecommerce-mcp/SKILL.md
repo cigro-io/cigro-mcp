@@ -15,7 +15,7 @@ Use this skill when a user wants to analyze Korean multi-channel e-commerce perf
 
 ## 2. Quick Setup Check
 If Cigro MCP is not connected yet, guide the user to connect via OAuth (no API key needed):
-- **Claude Code:** `claude mcp add --transport http cigro https://v2.cigro.io/mcp` then `/mcp` → Authenticate.
+- **Claude Code:** `claude mcp add --transport http --scope user cigro https://v2.cigro.io/mcp` then `/mcp` → Authenticate.
 - **Claude (Web/Desktop):** Settings → Connectors → Add custom connector → `https://v2.cigro.io/mcp` (OAuth).
 - **ChatGPT:** Developer Mode → Create Connector → `https://v2.cigro.io/mcp` (OAuth).
 

@@ -74,7 +74,7 @@
 씨그로 v2 계정과, 판매 채널을 하나 이상 연동한 워크스페이스가 필요합니다.
 
 ```bash
-claude mcp add --transport http cigro https://v2.cigro.io/mcp
+claude mcp add --transport http --scope user cigro https://v2.cigro.io/mcp
 ```
 
 Claude 웹·데스크톱과 ChatGPT 연결 방법은 [연결 가이드](https://www.cigro.io/mcp)에 있습니다. 문의: report@cigro.io
