@@ -161,7 +161,7 @@ Every tool explicitly declares MCP annotations (`title`, `readOnlyHint`, `destru
 - **Claude (Web / Desktop):** Settings → Connectors → Add custom connector → Name: `cigro`, URL: `https://v2.cigro.io/mcp`, Auth: OAuth → Connect & sign in.
 - **Claude Code (CLI):**
   ```bash
-  claude mcp add --transport http cigro https://v2.cigro.io/mcp
+  claude mcp add --transport http --scope user cigro https://v2.cigro.io/mcp
   ```
   Then inside Claude Code run `/mcp` → `cigro` → Authenticate.
 - **ChatGPT (Developer Mode):** Settings → Apps & Connectors → Advanced → Enable Developer Mode → Create Connector → URL: `https://v2.cigro.io/mcp`, Auth: OAuth.
