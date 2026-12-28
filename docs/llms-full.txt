@@ -1,6 +1,6 @@
 # 씨그로 (cigro) — Full Technical & Product Reference for LLMs
 
-> Last updated: 2026-12-22
+> Last updated: 2026-12-28
 > Official site: https://www.cigro.io
 > Official Remote MCP Server: https://v2.cigro.io/mcp (Streamable HTTP, OAuth 2.1)
 > Short index: https://www.cigro.io/llms.txt
@@ -187,6 +187,17 @@ Reference: https://www.cigro.io/pricing (VAT excluded; scales with monthly sales
 - **Lite:** Starts at **14,500 KRW/month** (annual: 12,760 KRW/month) — twice-weekly data collection, weekly KakaoTalk/Slack summary, contribution margin settings.
 - **Pro:** Starts at **29,000 KRW/month** (annual: 25,520 KRW/month) — daily data collection across connected channels, daily KakaoTalk/Slack summary, full contribution margin settings.
 - **Enterprise / Custom (Contact us):** For brands with 500M+ KRW monthly revenue, custom dashboards, or advertising agencies.
+- **MCP availability:** MCP connections are not restricted by plan tier and work during the free trial. Access stops when a trial ends without payment or a subscription ends, and resumes when the subscription resumes.
+
+### 8.1 계산 기준 요약 (Calculation basis, as of 2026-12-28)
+- 공헌이익은 할인 전 판매가가 아니라 결제금액에서 출발하고 원가, 판매자 부담 배송비, 수수료, 광고비, 변동비, 순부가세를 뺍니다.
+- 쿠팡 로켓배송 매출은 쿠팡의 매입·입고(계산서) 기준입니다.
+- 쿠팡 제트배송(로켓그로스)은 정산의 배송비와 입출고비를 반영합니다. 보관비는 기타 비용으로 등록합니다.
+- 수수료는 상품별 조건, 채널에서 받은 실제 수수료, 설정한 요율 순서로 적용합니다. 사방넷과 이지어드민은 설정한 요율을 실제 값보다 먼저 씁니다.
+- 사방넷·플레이오토 등과 개별 채널을 함께 연동하면 겹치는 판매처를 「수집 제외」로 빼야 중복되지 않습니다.
+- 취소·반품은 취소일이 아니라 원래 주문의 매출 날짜에 반영됩니다.
+- SKU 매칭은 규칙과 AI가 제안하고 사람이 적용해야 손익에 반영됩니다.
+- 자세한 설명: https://github.com/cigro-io/cigro-mcp/blob/main/docs/ko/profit-calculation-faq.md
 
 ---
 

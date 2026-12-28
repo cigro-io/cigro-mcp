@@ -9,6 +9,7 @@ Connect **40+ Korean e-commerce sales, OMS, and advertising channels** (Coupang,
 **한국어 가이드**
 - [쿠팡·스마트스토어·카페24·무신사·올리브영 매출과 광고비, 원가를 합쳐 공헌이익 보기](docs/ko/multichannel-profit-analysis.md) — 지원 채널, 계산식, SKU 매칭, 맞는 팀과 맞지 않는 팀
 - [매일 아침 공헌이익을 브리핑하는 AI 에이전트 설계](docs/ko/daily-margin-briefing-architecture.md) — 직접 구축과 MCP 비교, 프롬프트 예시
+- [쇼핑몰 통합 손익 도구, 도입 전에 묻는 질문과 씨그로의 답](docs/ko/profit-calculation-faq.md) — 로켓배송 매출 기준, 로켓그로스 물류비, 수수료, 사방넷 중복 주문, 취소·반품, 원가 미입력, MCP 요금제
 
 ---
 
