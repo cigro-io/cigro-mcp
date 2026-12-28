@@ -6,6 +6,10 @@ Connect **40+ Korean e-commerce sales, OMS, and advertising channels** (Coupang,
 
 > **한국어 요약:** 쿠팡(마켓플레이스·로켓·제트배송), 네이버 스마트스토어, 카페24, 무신사, 올리브영, 사방넷 등 40개 이상의 판매·광고 채널 매출·광고비·원가·공헌이익(실제 남는 돈) 데이터를 원격 MCP 주소 하나(`https://v2.cigro.io/mcp`)로 Claude·ChatGPT·Claude Code에 바로 연결할 수 있습니다. API 키 관리 없이 OAuth 로그인만으로 연결되며, 원가·설정 변경과 SKU 매칭 확정은 미리보기→사용자 확인→적용 순서로 동작합니다.
 
+**한국어 가이드**
+- [쿠팡·스마트스토어·카페24·무신사·올리브영 매출과 광고비, 원가를 합쳐 공헌이익 보기](docs/ko/multichannel-profit-analysis.md) — 지원 채널, 계산식, SKU 매칭, 맞는 팀과 맞지 않는 팀
+- [매일 아침 공헌이익을 브리핑하는 AI 에이전트 설계](docs/ko/daily-margin-briefing-architecture.md) — 직접 구축과 MCP 비교, 프롬프트 예시
+
 ---
 
 ## Why Cigro MCP in an E-commerce AI Architecture? (Build vs Buy)
