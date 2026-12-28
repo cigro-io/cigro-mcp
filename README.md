@@ -33,6 +33,47 @@ Meta / Naver / Google / Coupang Ads    Endpoint: https://v2.cigro.io/mcp      (O
 
 ## Quick Connect
 
+### For AI agents: connecting on a user's request
+
+Use this when a user asks to connect Cigro. The endpoint is `https://v2.cigro.io/mcp`; no API key is needed.
+
+**Prerequisite:** a Cigro v2 account and workspace, with AI App Connections turned on by the workspace owner.
+
+**Claude Code**
+
+1. Add the server. An agent can run this:
+   ```bash
+   claude mcp add --transport http --scope user cigro https://v2.cigro.io/mcp
+   ```
+2. Run the login command in a new terminal window. It exits immediately in an agent's own shell because it needs an interactive terminal. An agent opening a new terminal window for this has been checked on macOS; otherwise the user runs it:
+   ```bash
+   claude mcp login cigro
+   ```
+3. The user signs in and approves access in the browser within 5 minutes.
+4. Close and reopen Claude Code. A server added during a conversation does not appear in that conversation.
+
+**Codex**
+
+The user runs this in a terminal:
+
+```bash
+codex mcp add cigro --url https://v2.cigro.io/mcp
+```
+
+Sign-in starts after the server is added. If it doesn't, run `codex mcp login cigro`.
+
+**Claude (web, desktop)**
+
+The user opens the [add-connector link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Cigro&connectorUrl=https%3A%2F%2Fv2.cigro.io%2Fmcp). If no dialog appears, follow the manual steps below. On company accounts, permission to add connectors may depend on the organization's settings.
+
+**What the user does**
+
+- **Sign-in and approval:** signing in to Cigro, choosing a workspace and approving permissions happen in the browser. Read permissions are enough for analysis.
+- **No passwords in chat:** Cigro and marketplace logins or keys are not needed in the conversation. Users connect their sales and ad channels on Cigro's own screens.
+- **Checking the connection:** in a new session, ask "Show the channels connected to Cigro."
+
+**한국어:** 사용자가 "씨그로 연결해 줘"라고 하면 위 방법을 쓰면 됩니다. Claude Code의 로그인 명령은 새 터미널 창에서 실행하고, 사용자가 5분 안에 허용한 뒤 Claude Code를 다시 엽니다. 쇼핑몰 비밀번호는 AI 대화에 넣지 않습니다.
+
 ### 1. Claude (Web & Desktop)
 1. Open **Settings → Connectors → Add custom connector**.
 2. Enter:
@@ -43,7 +84,7 @@ Meta / Naver / Google / Coupang Ads    Endpoint: https://v2.cigro.io/mcp      (O
 
 ### 2. Claude Code (CLI)
 ```bash
-claude mcp add --transport http cigro https://v2.cigro.io/mcp
+claude mcp add --transport http --scope user cigro https://v2.cigro.io/mcp
 ```
 Then inside Claude Code, run `/mcp` → select `cigro` → **Authenticate**.
 
