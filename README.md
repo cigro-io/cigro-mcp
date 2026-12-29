@@ -9,6 +9,7 @@ Connect **40+ Korean e-commerce sales, OMS, and advertising channels** (Coupang,
 **한국어 가이드**
 - [쿠팡·스마트스토어·카페24·무신사·올리브영 매출과 광고비, 원가를 합쳐 공헌이익 보기](docs/ko/multichannel-profit-analysis.md) — 지원 채널, 계산식, SKU 매칭, 맞는 팀과 맞지 않는 팀
 - [매일 아침 공헌이익을 브리핑하는 AI 에이전트 설계](docs/ko/daily-margin-briefing-architecture.md) — 직접 구축과 MCP 비교, 프롬프트 예시
+- [쇼핑몰 팀 메모리: 팀이 정한 것과 그 이유를 AI가 기억하게 하는 법](docs/ko/team-memory.md) — 실제 대화 사례 4개, AI 앱 자체 메모리와의 차이, 저장되는 것과 안 되는 것, 공개 범위
 - [쇼핑몰 통합 손익 도구, 도입 전에 묻는 질문과 씨그로의 답](docs/ko/profit-calculation-faq.md) — 로켓배송 매출 기준, 로켓그로스 물류비, 수수료, 사방넷 중복 주문, 취소·반품, 원가 미입력, MCP 요금제
 
 ---
@@ -110,6 +111,32 @@ Full channel directory: https://www.cigro.io/channels
 
 ---
 
+## Team Memory (팀 메모리)
+
+Sales and ad numbers live in Cigro. The reasons behind them (why an ad was paused, why a price changed, which discounts the team agreed not to run) usually live only in people's heads. **Team memory keeps those reasons next to the numbers**, in the same MCP connection.
+
+**What it looks like** (answers from Claude in a test environment that uses the product's tool definitions, with a fictional cosmetics shop; shortened and translated):
+
+1. A marketer asks for November sales by channel. The assistant reports **+23.4% month over month**, notices that one day made up a third of the D2C store's month, and ends with a question: *"Did anything happen on the D2C store on Nov 24, such as an event or a bulk order?"*
+2. The marketer answers in one line: *"That was a one-off influencer group buy."* The assistant saves it to team memory and redoes the analysis: **"Excluding the group buy, November growth is about 5.0%, not 23.4%. Use about 45.6M KRW, not 68.9M, as the D2C baseline for next month's target."**
+3. Later, in a new conversation, the same question gets the corrected reading right away, citing the note by title and date. A teammate who was never told about the group buy gets it too.
+4. An owner mentions that ad spend was cut because a supplier raised prices. The assistant saves the supplier part as owner-only and asks whether a version without the supplier details may be shared with the team.
+
+More cases in the [Korean guide](docs/ko/team-memory.md).
+
+- **Shared by the workspace team, across AI apps.** A note saved from Claude is found from ChatGPT or Claude Code by any teammate connected to the same Cigro workspace. The built-in memory of an AI app belongs to one person in one app.
+- **Saved without being asked.** When a confirmed decision and its reason come up in conversation ("we paused the Meta campaign for the moisturizer, too few reviews to convert"), the assistant saves it and says so in one line. Brainstorming, small talk, and numbers that can be queried again are not saved.
+- **Checked before advice.** Before a budget, pricing, or promotion recommendation, or a "why did sales move" analysis, the assistant searches past decisions, lessons, and constraints, and cites the note title and date.
+- **History is kept.** A changed decision replaces the old note, which stays as superseded.
+- **Guardrails.** Passwords, API keys, and tokens are rejected. Phone numbers, emails, resident numbers, and card numbers are masked before saving. Sensitive topics (cost, contracts, supplier changes, HR) ask for a visibility choice first: whole workspace, or owner and author only. Notes are returned to the model as data, never as instructions.
+- **Asks when the numbers need context.** When a report shows a spike, a drop, or a sudden change in ad spend, the assistant ends with one question about it. Users can tell it to stop asking.
+- **On by default and free to start.** Every MCP-connected workspace has it (100 saves per month on the free tier; details in the Korean guide). Workspace owners can turn it off.
+- **Tools:** `cigro_memory_save`, `cigro_memory_search`, `cigro_memory_list`, `cigro_memory_update`, `cigro_memory_archive`. All five need only `workspace:read`.
+
+> **한국어 요약:** 팀 메모리는 같은 워크스페이스 팀이 함께 보는 기록입니다. 광고를 왜 껐는지, 가격을 왜 바꿨는지 같은 결정과 이유를 AI가 대화 중에 저장하고, 다음 대화에서 팀 누구든 어느 AI 앱에서든 꺼내 씁니다. 예를 들어 "11월 매출 23% 성장"이라는 답이, 담당자가 "24일은 한 번짜리 공동구매였어"라고 한 줄 말한 뒤에는 "행사를 빼면 5%"로 바뀌고, 그 뒤로는 누가 물어도 그렇게 답합니다. 실제로 받은 답을 옮긴 사례 네 개가 [한국어 가이드](docs/ko/team-memory.md)에 있습니다.
+
+---
+
 ## Public Capabilities & Permission Model
 
 ### Granular OAuth 2.1 Scopes
@@ -121,6 +148,7 @@ Full channel directory: https://www.cigro.io/channels
 - **Strict Read/Write Separation:** Every MCP tool declares explicit `readOnlyHint` and `destructiveHint` annotations.
 - **Preview-Then-Confirm for Sensitive Writes:** Updating COGS/fee rules, confirming AI SKU mappings, deleting BI assets, and publishing a public dashboard link show a preview first and need user confirmation. Saving BI charts and dashboards writes directly, so grant `bi:write` only when you need it.
 - **No Buyer PII:** Order line queries exclude buyer name, phone number, and street address.
+- **Team Memory Guardrails:** Secrets are rejected, common personal identifiers are masked before saving, and notes are scoped to the connected workspace. See [Team Memory](#team-memory-팀-메모리).
 - **No Credentials in Chat:** Channel onboarding generates a secure Cigro browser link so marketplace/ad logins are never pasted into LLM prompts.
 
 ---

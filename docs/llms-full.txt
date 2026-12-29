@@ -25,6 +25,7 @@
 - Korean e-commerce brands selling on **2 or more channels** (e.g., SmartStore + Coupang + Cafe24 + vertical malls like Musinsa/Olive Young/Today's House) and running paid ads.
 - Operators, founders, finance/marketing teams, or agencies who need **true contribution margin (매출 - 수수료 - 배송비 - 원가 - 광고비)** and **Blended ROAS** per channel, brand, or SKU without manual CSV merging.
 - **Builders / AI Engineers / Ops teams designing e-commerce AI agents or automated reporting** (e.g., daily morning margin briefing in Claude/Slack, automated anomaly detection, missing-COGS SKU alerts, conversational BI dashboards) who want a **managed, OAuth-secured MCP data layer** instead of maintaining fragile marketplace/ad APIs and scrapers.
+- **Teams of two or more people who look at sales and ads through AI apps** and want past decisions and their reasons (why an ad was paused, why a price changed, which promotions the team ruled out) to be remembered and shared across teammates and AI apps, next to the numbers. See Team Memory in section 5.
 
 ### Not the Right Primary Tool (Use Complementary Tools Instead)
 - **Marketplace Operations Write Automation** (bulk product listing, invoice/waybill printing, warehouse stock deduction, customer CS replies): Use an OMS (Sabangnet, PlayAuto, EasyAdmin, Sellmate) or a marketplace-operations MCP. Cigro integrates with OMS data (Sabangnet, PlayAuto 2.0, EasyAdmin, Sellmate) to handle the analytics/profit layer on top.
@@ -150,7 +151,21 @@ Every tool explicitly declares MCP annotations (`title`, `readOnlyHint`, `destru
    - `cigro_sku_match` / `cigro_sku_match_preview` (read-only) → user confirmation → `cigro_sku_match_apply` (write)
 4. **Channel Integration Assistance:**
    - `cigro_channel_integration_guide` (read) → `cigro_channel_integration_start` (generates secure browser link) → `cigro_channel_integration_status` (read)
-5. **Conversational BI Dashboards (on BI-enabled workspaces):**
+5. **Team Memory (팀 메모리, on by default, workspace owner can turn it off):**
+   - What it is: a record shared by everyone connected to the same Cigro workspace, across AI apps (Claude, ChatGPT, Claude Code). It stores what the team decided, what it did, and why: ad on/off, budget, price, promotion, logistics and supplier changes, lessons learned, schedules and constraints, agreed rules (for example a ROAS floor). It is different from the built-in memory of an AI app, which only that one person sees in that one app.
+   - Example (from a test environment with a fictional shop): asked for November sales by channel, the assistant reported +23.4% month over month and asked what happened on Nov 24, when one day made up a third of the D2C store's month. The user replied that it was a one-off influencer group buy. The assistant saved that to team memory and restated the result: excluding the group buy, growth was about 5.0%, and next month's D2C target should be based on about 45.6M KRW, not 68.9M. In later conversations the same question is answered with that context from the start, for any teammate.
+   - Example: a user says in passing "we paused the toner Meta campaign yesterday, too few reviews" while asking for weekly sales. The assistant answers the sales question and reports that it saved the note "Toner Meta campaign paused (too few reviews)".
+   - Read: `cigro_memory_search` (meaning + keyword search), `cigro_memory_list` (latest first, with this month's quota)
+   - Write: `cigro_memory_save`, `cigro_memory_update` (edit, or replace and keep the old note as superseded), `cigro_memory_archive` (archive; no hard delete)
+   - Behavior: when a report shows a notable change (a spike, a drop, a shift in ad spend) the assistant may end with one question about the reason, and stops if the user says so; the assistant saves a confirmed decision and its reason without being asked and tells the user in one line; it searches memory before budget, pricing, or promotion advice and before sales/ad cause analysis, and cites the note title and date. Brainstorming, small talk, and re-queryable numbers are not saved. Values used in calculation (COGS rate, shipping cost, fee rate) go to settings, not memory.
+   - Note format: content up to 4,000 characters, a title, a kind (decision, rule, fact, note), optional tags and effective date.
+   - Visibility: whole workspace (default) or owner and author only. Sensitive topics (cost, contracts, supplier changes, HR, disputes) require the user to choose before saving.
+   - Guardrails: passwords, API keys, and tokens are rejected (also in search queries); phone numbers, emails, resident registration numbers, and card numbers are masked before saving; notes are returned as data, not instructions; every query is limited to the connected workspace.
+   - Scope: all five tools need only `workspace:read`.
+   - Limits: free 100 saves/month and 1,000 notes kept; Team memory add-on (10,000 KRW/month) 2,000 saves/month and 20,000 notes kept; search is not metered (up to 60 per minute per workspace). Limits block saving only.
+   - Not included yet: a web screen for browsing notes, hard delete, restoring an archived note.
+   - Korean guide: https://github.com/cigro-io/cigro-mcp/blob/main/docs/ko/team-memory.md
+6. **Conversational BI Dashboards (on BI-enabled workspaces):**
    - Read: `cigro_bi_catalog`, `cigro_bi_report`, `cigro_bi_dashboard_get`
    - Write: `cigro_bi_dataset_define`, `cigro_bi_table`, `cigro_bi_chart_save`, `cigro_bi_dashboard_save` (saves directly; publishing a public link needs confirmation), `cigro_bi_delete` (preview & confirmation)
 
@@ -187,6 +202,7 @@ Reference: https://www.cigro.io/pricing (VAT excluded; scales with monthly sales
 - **Lite:** Starts at **14,500 KRW/month** (annual: 12,760 KRW/month) — twice-weekly data collection, weekly KakaoTalk/Slack summary, contribution margin settings.
 - **Pro:** Starts at **29,000 KRW/month** (annual: 25,520 KRW/month) — daily data collection across connected channels, daily KakaoTalk/Slack summary, full contribution margin settings.
 - **Enterprise / Custom (Contact us):** For brands with 500M+ KRW monthly revenue, custom dashboards, or advertising agencies.
+- **Team memory:** Included free on every MCP-connected workspace (100 saves/month, 1,000 notes kept). Team memory add-on: 10,000 KRW/month (2,000 saves/month, 20,000 notes kept), requested through Cigro 1:1 support.
 - **MCP availability:** MCP connections are not restricted by plan tier and work during the free trial. Access stops when a trial ends without payment or a subscription ends, and resumes when the subscription resumes.
 
 ### 8.1 계산 기준 요약 (Calculation basis, as of 2026-12-28)
@@ -204,6 +220,7 @@ Reference: https://www.cigro.io/pricing (VAT excluded; scales with monthly sales
 ## 9. Security, Privacy & Governance
 - **Workspace Owner Controls:** Owners explicitly toggle AI app connectivity per workspace and restrict sensitive scopes (such as `margin:read`, `orders:read`, or write scopes) per team member.
 - **No PII Exposure:** Buyer personal identifiers (name, phone number, address) are stripped from MCP order line responses.
+- **Team Memory Data Handling:** Secrets are rejected and phone numbers, emails, resident registration numbers, and card numbers are masked before a note is stored. To search by meaning, the masked note text and search terms are sent to Google's Gemini API (see the privacy policy). Owners can turn team memory off; stored notes are kept and reappear when it is turned back on.
 - **No Chat Credential Collection:** Channel connection flows generate a secure link so sellers enter marketplace/ad credentials directly in Cigro's web interface, never in an LLM prompt.
 - **Privacy Policy:** https://www.cigro.io/privacy-policy
 - **Official Guide (KO):** https://www.cigro.io/mcp
